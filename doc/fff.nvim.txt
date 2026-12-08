@@ -1,4 +1,5 @@
-*fff.nvim.txt*         For Neovim >= 0.10.0         Last change: 2026 April 03
+*fff.nvim.txt*
+                         For Neovim >= 0.10.0    Last change: 2026 December 08
 
 ==============================================================================
 Table of Contents                                 *fff.nvim-table-of-contents*
@@ -6,7 +7,7 @@ Table of Contents                                 *fff.nvim-table-of-contents*
   - MCP                                                         |fff.nvim-mcp|
   - Neovim guide                                       |fff.nvim-neovim-guide|
 1. Links                                                      |fff.nvim-links|
-FFFAI agents (MCP)   |   Neovim usersA fast file search for your AI and neovim, with memory built-in
+FFFAI agents (MCP)   |   Neovim usersA fast file search for your AI and neovim, with memory built-in
 
 
 
@@ -119,7 +120,7 @@ VIM.PACK
 
 >lua
     vim.pack.add({ 'https://github.com/dmtrKovalenko/fff.nvim' })
-    
+
     vim.api.nvim_create_autocmd('PackChanged', {
       callback = function(event)
         if event.data.updated then
@@ -127,7 +128,7 @@ VIM.PACK
         end
       end,
     })
-    
+
     -- the plugin will automatically lazy load
     vim.g.fff = {
       lazy_sync = true, -- start syncing only when the picker is open
@@ -136,7 +137,7 @@ VIM.PACK
         show_scores = true,
       },
     }
-    
+
     vim.keymap.set(
       'n',
       'ff',
@@ -381,14 +382,14 @@ your configuration, or per-call when invoking `live_grep()`.
         modes = { 'fuzzy', 'plain' },
       }
     })
-    
+
     -- Single mode (hides mode indicator completely)
     require('fff').live_grep({
       grep = {
         modes = { 'fuzzy' },
       }
     })
-    
+
     -- Pre-fill the search with an initial query
     require('fff').live_grep({ query = 'search term' })
 <
@@ -487,7 +488,7 @@ with your own custom highlight groups to match your colorscheme.
 >lua
     vim.api.nvim_set_hl(0, 'CustomGitModified', { fg = '#FFA500' })
     vim.api.nvim_set_hl(0, 'CustomGitUntracked', { fg = '#00FF00' })
-    
+
     require('fff').setup({
       git = {
         status_text_color = true,
@@ -509,7 +510,7 @@ root:
 >gitignore
     # Exclude all markdown files
     *.md
-    
+
     # Exclude specific subdirectory
     docs/archive/**/*.md
 <
